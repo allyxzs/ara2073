@@ -1,0 +1,26 @@
+{
+  "lang": "en",
+  "sensors": [
+    {
+      "name": "heart",
+      "samples_per_day": 86400,
+      "retention_days": 90,
+      "on_device": true,
+      "shared_partners": 0
+    },
+    {
+      "name": "sleep",
+      "samples_per_day": 1440,
+      "retention_days": 365,
+      "on_device": false,
+      "shared_partners": 1
+    },
+    {
+      "name": "location",
+      "samples_per_day": 288,
+      "retention_days": 730,
+      "on_device": false,
+      "shared_partners": 3
+    }
+  ]
+}
