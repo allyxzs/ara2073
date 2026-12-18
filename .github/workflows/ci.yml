@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: |
+          chmod +x bin/ara2073
+          ./bin/ara2073 --version
+          node --test tests/*.test.ts
+      - name: Deterministic demo and example
+        run: |
+          ./bin/ara2073 demo
+          ./bin/ara2073 assess exemplo/sensores.json
+      - name: Deterministic chart
+        run: |
+          ./bin/ara2073 grafico > /tmp/ara2073-grafico.svg
+          diff assets/grafico.svg /tmp/ara2073-grafico.svg
